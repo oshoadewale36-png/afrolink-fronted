@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <mate name="viewport"
+    content="width=device-width, initial-scale=1.0">
+    <title>AfroLink-USA & Black Africa Love</title>
+    <style>
+        :root {
+         --primary: #8B4513;
+         --accent:#D2691E; 
+         --light: #F5F5DC; 
+         }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body{
+            font-family: 'segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2F1B14, #5C3317);
+            color: #fff;
+            min-height: 100vh;
+            line-height: 1.6;
+         
+        }
+        header { 
+            background: rgba(0,0,0,0.85);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        nav a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        .section {
+            display: none;
+            padding: 2rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .active {
+            display: block;
+        }
+        .hero {
+            text-align: center;
+            padding: 5rem 1rem;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),url('https://picsum.photos/id/1015/1200/600')
+             center/cover;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Swipe Section */
+        #swipe-section{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 65vh;
+            position: relative;
+        }
+        .swipe-card {
+            width: 380px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(12px);
+        }
+        .swipe-card img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+        }
+        card-info {
+            padding: 1.5rem;
+        }
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin: 2rem 0;
+        }
+        .actions-btn {
+            width: 75px; 
+            height: 75px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        #no-btn {
+            background: #e74c3c;
+        }
+        #yes-btn{
+            background: #27ae60;
+        }
+        /*  Form & Cards */
+        .form-container {
+            max-width: 520px;
+            margin: 2rem auto;
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 1rem;
+            margin: 0.7rem 0;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.95);
+            color: #222;
+            font-size: 1rem;
+        }
+        .profiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .profile-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .profile-card:hover {
+            transform: translateY(-8px);
+        }
+        .profile-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+        .btn {
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        .btn:hover {
+            background: #FF8C00;    
+            transform: scale(1.03);
+        }
+        .modal {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #2F1B14;
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+        }
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            opacity: 0.75;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AfroLink❤ </div>
+        <nav>
+            <a
+            onclick="showSection('swipe')">swipe</a>
+            <a
+            onclick="showSection('discover')">Browse</a>
+            <a
+            onclick="showSection('register')">Register</a>
+            <a
+            onclick="showSection('matches')">Matches</a>
+            <a 
+            onclick="showPremium()">Premium</a>
+            <a
+            onclick="logout()">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+     <div class="hero section active" id="hore">
+        <h1>Find Love Across Continents</h1>
+        <p style="font-size:1.4rem; max-width:700px; margin:1rem auto;">Connting
+            hearts between the USA and Black Africa</p>
+            <button class="btn"
+            onclick="showSection('register')" style="max-width:300px; margin:2rem auto;
+            display:block;">Join Free Now</button>
+     </div>
+
+    <!-- Swipe Section -->
+     <div id="swipe" class="section">
+        <div id="swipe-section">
+            <div id="current-card" class="swipe-card">
+                <!-- Populated by Js -->
+        </div>
+     </div>
+     <div class="actions">
+        <div id="no-btn" class="action-btn"
+        onclick="swipeleft()">x</div>
+        <div id="yes-btn" class="action-btn"
+        onclick="swipeRight()">❤</div>
+     </div>
+  </div>
+  
+  <!-- Registration -->
+   <div id="register" class="section">
+    <div class="form-container">
+        <h2 style="text-align:center; margin-bottom:1.5rem;">Create Your AfroLink Profile</h2>
+        <input type="text" id="reg-name"  placeholder="Full Name">
+        <input type="email" id="reg-email" placeholder="Email Address">
+        <input type="password" id="reg-password" placeholder="Password">
+        <input type="number" id="reg-age" placeholder="Age">
+        <select id="red-gender">
+            <option value="">Gender</option>
+            <option value="man">Man</option>
+            <option value="woman">Woman</option>
+        </select>
+        <select id="reg-origin">
+            <option value="">Origin</option>
+            <option value="usa">USA</option>
+            <option value="africa">Black Africa</option>
+        </select>
+        <input type="text" id="reg-city" placeholder="City">
+        <textarea id="reg-bio" rows="4" placeholder="Your bio..."></textarea>
+        <button class="btn" 
+        onclick="registerUser()">Create Profile 
+    </button>
+      </div>
+   </div>
+
+   <!-- Browse -->
+    <div id="discover" class="section">
+        <div class="profiles" id="browse-profiles"></div>
+    </div>
+
+    <!-- Matches -->
+     <div id="matches" class="section">
+        <h2 style="text-align:center; color:var(--accent);">Your Matches</h2>
+        <div class="profiles" id="matchesgrid"></div>
+     </div>
+
+    <!-- Premium Modal -->
+     <div id="premiumModal" class="modal">
+        <div class="modal-content">
+            <h2>Go Premium ❤</h2>
+            <p style="margin:1.5rem 0,">Unlock unlimited like, see who liked you, and get profile boosts.</p>
+            <button class="btn"
+            onclick="subscribePremium()">Subscribe $12.99/mo</button>
+            <p onclick="closeModels()"
+            style="text-align:center; margin-top:1.5rem; cursor:pointer;">Close</p>
+     </div>
+     </div>
+
+     <footer>
+        @ 2026 Afrolink . Privacy . Terms . Made for meaningful connections
+     </footer>
+
+     <script>
+      // ====================== CONFIG
+    
+      const BACKEND_URL =  'https://your-backend.onrender.com';
+
+
+      let currentUser = null;
+      let profiles = [ 
+        {id:1, name:"Aisha k.", age:28, location:"lagose -> Atlanat", bio:"Love Afrobeats & deep talks",
+            img:"https://picsum.photos/id/64/400/420", gender: "woman", origin:"africa"},
+        {id:2, name:"Kwame O.", age:32, location:"Accra -> New York", bio:"Entrepreneur & football fan", 
+            img:"https://picsum.photos/id/201/400/420", gender:"man", origin:"africa"},
+        {id:3, name:"Elena M.", age:26, location:"Chicago,IL", bio:"Teacher who adores African culture",
+            img:"https://picsum.photos/id/1011/400/420", gender:"woman", origin:"usa"},
+            // Add more profiles as needed
+      ];
+      let currentIndex = 0;
+      let matches = [];
+
+      // ============ AUTH
+      async function registerUser() {
+        const data = {
+            name: document.getElementById('reg-name').value.trim(),
+            email: document.getElementById('reg-email').value.trim(),
+            password: document.getElementById('reg-password').value,
+            age: parseInt(document.getElementById('reg-age').value),
+            gender: document.getElementById('reg-gender').value,
+            origin: document.getElementById('reg-origin').value,
+            city: document.getElementById('reg-city').value.trim(),
+            bio: document.getElementById('reg-bio').value.trim()
+        };
+
+        if (!data.name || !data.email || !data.password || !data.age || !data.gender || !data.origin) {
+            alert("please fill all required fields");
+            return;
+        }
+
+        try {
+            const res = await fetch(`${BACKEND_URL}/api/auth/register`,{
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            const result = await res.json();
+            if (res.ok) {
+                localStorage.setItem('token', result.token);
+                currentUser = result.user;
+                alert(`Welcome ${data.name}! `);
+                showSection('swipe');
+            } else {
+                alert(result.error || 'Registration failed');
+            }
+        } catch (e) {
+            alert("Backend not reachable. make sure it`s running");
+        }
+        
+      }
+
+
+      // =============== PREMIUM SUBSCRIPTION
+      async function subscribePremium() {
+        const token =
+        localStorage.getItem('token');
+        if (!token) {
+            alert("please log in first!");
+            return;
+        }
+        try {
+            const res = await fetch(`$ {BAKEND_URL}/api/patment/create-subscription`, {
+                method: 'POST',
+                headers: {
+                    'Content-type': 'application/json',
+                    'Authorization': `Bearer $ {token}`
+                }
+            });
+            const result = await res.json();
+
+            if (result.ur1) {
+                window.location.href =
+            result.ur1; // Redirect to Stripe Checkout
+            } else {
+                alert("Error starting subscription: " + (result.error || 'Unknown error'));
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Cannot connect to payment server. Make sure backend is deployed.");
+        }
+      }
+
+      // ======= SWIPE & OTHER FUNCTIONS
+      function renderSwipeCard() {
+        if (currentIndex >= profiles.length) {
+            document.getElementById('current-card').innerHTML = `<h2 style="padding:3rem;
+            text-align:center;">No more profiles nearby <br><button onclick="resetSwipe()"
+            class="btn">Refresh</button></h2>`;
+            return;
+        }
+        const p = profiles[currentIndex];
+        document.getElementById('current-card').innerHTML = `
+        <img src="${p.img}" alt="${p.name}">
+        <div class="card-info">
+            <h3>${p.name}, ${p.age}</h3>
+            <p><strong>${p.location}</strong></p>
+            <p>${p.bio}</p>
+            </div>
+            `;
+      }
+        function swipeLeft() {
+             currentIndex++;
+            renderSwipeCard(); 
+        }
+        function swipeRight() {
+            const liked = profiles[currentIndex];
+            if (liked) {
+                matches.push(liked);
+                alert(`❤ It's Match with ${liked.name}
+                !`)
+            renderMatches();
+            }
+            currentIndex++;
+            renderSwipeCard();
+        }
+
+        function resetSwipe() {
+            currentIndex = 0;
+            renderSwipeCard();
+        }
+
+        // Render function (browse, matches) remain similar to previous
+        function renderBrowse() { 
+            const container = 
+            document.getElementById('browse-profiles');
+            container.innerHTML = '',
+            profiles.forEach(p => {
+                const card = 
+                document.createElement('div');
+                card.className = 'profile-card';
+                card.innerHTML = `
+                <img src="${p.img}" alt="${p.name}">
+                <div style="padding:1.2rem;">
+                    <h3>${p.name}, ${p.age}</h3>
+                    <p>${p.location}</p>
+                    <p style="margin:0.8rem 0;">$ {p.bio}</p>
+                    <button class="btn" onlick="likeProfile(${p.id})">Lilke ❤ </button>
+                    </div>
+                    `;
+                    container.appendChild(card);
+            });
+        }
+
+        function likeprofile(id) {
+            const profile = profiles.find(p => p.id === id);
+            if (profile) matches.push(profile);
+            alert(`❤ Liked ${profile.name}`);
+            renderMatches();
+        }
+
+        function renderMatches() { 
+            const container = 
+            document.getElementById('matches-grid');
+            container.innerHTML = '';
+            matches.forEach(m => {
+                const card = 
+                document.createElement('div');
+                card.className = 'profile-card';
+                card.innerHTML = `
+                <img src="${m.img}" alt="${m.name}">
+                <div style="padding:1.2rem;">
+                    <h3>Matched with ${m.name}!</h3>
+                    <button class:"btn" 
+                    onclick="startChart('${m.name}')">Message</buttom>
+                    </div>
+                    `;
+                    container.appendChild(card);
+            });
+        }
+
+        function startChat(name) {
+            alert(`  opening chat with ${name}...(Real chat coming soon with Socket.io)`);
+        }
+
+        function showSection(section) {
+
+        document.querySelectorAll('.section') .forEach(s => s.classList.remove('active'));
+        const target = document.grtElementById(section);
+        if (target) target.classList.add('active');
+        if (section === 'discover') renderBrowse();
+        if (section === 'matches') renderMatches();
+        }
+        
+        function showPremium() {
+
+            document.getElementById('premiumModal').style.display = 'flex';
+        }
+        function closeModals() {
+
+            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            location.reload();
+        }
+
+        // Init
+        window.onload = () => {
+            const token = 
+            localStorage.getItem('token');
+            if (token) {
+                showSection('swipe');
+            } else {
+                
+            document.getElementById('hero').classList.add('active');
+            }
+            renderSwipeCard;
+            renderBrowse();
+            renderMatches();
+  };
+ </script>
+</body> 
+</html>
